@@ -107,6 +107,33 @@ details.card summary::-webkit-details-marker{display:none}
 .anat-bubble i{font-style:normal;color:#FF4D00;font-size:11px;letter-spacing:.6px;text-transform:uppercase;display:block;margin-top:2px}
 .anat-bubble span{color:#8A8A8A;font-size:12px;line-height:1.5;display:block;margin-top:6px}
 @media(max-width:700px){ .anat-stage{grid-template-columns:1fr} .day-flow{grid-template-columns:1fr} }
+
+/* --- GRIT METERS --- */
+.meter{background:#161616;border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:12px;margin-top:10px}
+.meter-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.meter-head b{font-size:14px}
+.meter-num{font-size:12px;font-weight:800;letter-spacing:.5px}
+.meter-bar{height:14px;background:#0F0F0F;border:1px solid rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.meter-bar i{display:block;height:100%;width:0%;border-radius:999px;transition:width .25s ease, background .25s ease}
+.meter-label{font-size:12px;color:#8A8A8A;line-height:1.4}
+.meter-btns{display:flex;gap:8px;margin-top:10px}
+.meter-btns button{flex:1;border-radius:999px;padding:10px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border:1px solid rgba(255,255,255,.15);background:#0F0F0F;color:#EDEBE6}
+.meter-btns button.hot{background:#FF4D00;color:#0F0F0F;border-color:#FF4D00}
+.meter-sweet{background:#FF4D00;color:#0F0F0F;border-radius:12px;padding:12px;text-align:center;font-weight:900;letter-spacing:.5px;margin-top:12px}
+
+/* --- MINI METERS in top 100 section --- */
+.mini-meters{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.mini-meter{display:flex;align-items:center;gap:6px;background:#161616;border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px 6px 4px 4px}
+.mini-meter.quit{border-color:rgba(255,77,0,.28)}
+.mini-icon{flex:0 0 22px;height:22px;border-radius:50%;background:#0F0F0F;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+.mini-label{flex:0 0 78px;font-size:11px;font-weight:700;letter-spacing:.3px;white-space:nowrap;overflow:hidden}
+.mini-bar{flex:1;height:7px;background:#0F0F0F;border:1px solid rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.mini-bar i{display:block;height:100%;width:0%;border-radius:999px;transition:width .25s ease, background .25s ease;background:#7EC8FF}
+.mini-num{flex:0 0 14px;text-align:center;font-size:11px;font-weight:800}
+.mini-btn{flex:0 0 32px;height:32px;min-width:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#0F0F0F;color:#EDEBE6;font-size:18px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}
+.mini-btn.hot{background:#FF4D00;color:#0F0F0F;border-color:#FF4D00}
+.meter-sweet{background:#FF4D00;color:#0F0F0F;border-radius:8px;padding:6px 8px;font-weight:900;letter-spacing:.4px;font-size:12px}
+@media(max-width:760px){ .mini-label{flex:0 0 68px} }
 </style>
 </head>
 <body>
@@ -138,7 +165,15 @@ details.card summary::-webkit-details-marker{display:none}
 </section>
 <section class="page" id="page-training">
 <div class="divider"><i></i><span>TRAINING</span><i></i></div>
-<div class="card"><div class="grid2"><div><label style="margin-top:0">30-Minute Session - Timer</label><div class="timer" id="trainTimer">30:00</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-o" id="trainStart" style="flex:1">Start</button><button class="btn btn-g" id="trainPause" style="flex:1">Pause</button><button class="btn btn-g" id="trainReset" style="flex:1">Reset</button></div></div><div><label style="margin-top:0">Session Score - Starts At 100</label><div class="score-num" id="scoreNum">100</div><p class="small">Tap to adjust live.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-o" onclick="changeScore(5)">+5 Encouraged</button><button class="btn btn-o" onclick="changeScore(5)">+5 Effort</button><button class="btn btn-g" onclick="changeScore(-5)">-5 Negativity</button><button class="btn btn-g" onclick="changeScore(-5)">-5 Lost Focus</button></div></div></div></div>
+<div class="card"><div class="grid2"><div><label style="margin-top:0">30-Minute Session - Timer</label><div class="timer" id="trainTimer">30:00</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-o" id="trainStart" style="flex:1">Start</button><button class="btn btn-g" id="trainPause" style="flex:1">Pause</button><button class="btn btn-g" id="trainReset" style="flex:1">Reset</button></div></div><div><label style="margin-top:0">Session Score - Starts At 100</label><div style="display:flex;align-items:baseline;gap:10px"><div class="score-num" id="scoreNum">100</div><span id="meterSummaryTop" class="small" style="line-height:1.3">Heat top 3 to 9+ • Keep Quit ≤2</span></div>
+<div class="mini-meters">
+<div class="mini-meter"><span class="mini-icon" id="effortIcon">❄️</span><span class="mini-label">GRIT Effort</span><div class="mini-bar"><i id="effortBar"></i></div><span class="mini-num" id="effortNum">0</span><button class="mini-btn" type="button" data-meter="effort" data-d="-1" onclick="meterTap('effort',-1)" aria-label="Cool Effort">−</button><button class="mini-btn hot" type="button" data-meter="effort" data-d="1" onclick="meterTap('effort',1)" aria-label="Heat Effort">+</button></div>
+<div class="mini-meter"><span class="mini-icon" id="dialedIcon">❄️</span><span class="mini-label">Dialed In</span><div class="mini-bar"><i id="dialedBar"></i></div><span class="mini-num" id="dialedNum">0</span><button class="mini-btn" type="button" data-meter="dialed" data-d="-1" onclick="meterTap('dialed',-1)" aria-label="Cool Dialed">−</button><button class="mini-btn hot" type="button" data-meter="dialed" data-d="1" onclick="meterTap('dialed',1)" aria-label="Heat Dialed">+</button></div>
+<div class="mini-meter"><span class="mini-icon" id="wantIcon">❄️</span><span class="mini-label">Want It?</span><div class="mini-bar"><i id="wantBar"></i></div><span class="mini-num" id="wantNum">0</span><button class="mini-btn" type="button" data-meter="want" data-d="-1" onclick="meterTap('want',-1)" aria-label="Cool Want It">−</button><button class="mini-btn hot" type="button" data-meter="want" data-d="1" onclick="meterTap('want',1)" aria-label="Heat Want It">+</button></div>
+<div class="mini-meter quit"><span class="mini-icon" id="quitIcon">✅</span><span class="mini-label">Level Of Quit</span><div class="mini-bar"><i id="quitBar"></i></div><span class="mini-num" id="quitNum">0</span><button class="mini-btn" type="button" data-meter="quit" data-d="-1" onclick="meterTap('quit',-1)" aria-label="Lower Quit">−</button><button class="mini-btn" type="button" data-meter="quit" data-d="1" onclick="meterTap('quit',1)" aria-label="Raise Quit">+</button></div>
+</div>
+<div style="display:flex;gap:6px;margin-top:6px;align-items:center"><button class="btn btn-g" onclick="resetMeters()" style="padding:6px 10px;font-size:11px">Reset Meters</button><span class="small">❄️ Cold → 🟢 → 🟡 → 🔥 Hot • Quit: 🔥 = Bad</span></div>
+</div></div></div>
 <div class="card" style="margin-top:14px">
 <label style="margin-top:0">Generate A Workout</label>
 <p class="small">3 questions. Focus drives the main work. Muscle group drives the correctives. Intensity drives how hard we go.</p>
@@ -186,8 +221,9 @@ details.card summary::-webkit-details-marker{display:none}
 </div>
 <button class="btn btn-o" id="genBtn" onclick="generateWorkout()" style="width:100%;margin-top:16px">Generate Workout For Today</button>
 <div id="genOut" class="gen-out"></div>
+
 </div>
-<details class="card" style="margin-top:14px"><summary>Training Vault - 161 &nbsp;·&nbsp; Tap To Open</summary><p class="small" style="margin-top:12px">15 Stretch - 33 Core - 66 Main Lift - 47 Speed / Agility / Explode. Tap a pillar to filter.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn btn-o" onclick="filterVault('all')">All 161</button><button class="btn btn-g" onclick="filterVault('stretch')">Stretch (15)</button><button class="btn btn-g" onclick="filterVault('core')">Core (33)</button><button class="btn btn-g" onclick="filterVault('main')">Main (66)</button><button class="btn btn-g" onclick="filterVault('speed')">Speed (47)</button></div><div id="vaultList" style="display:grid;gap:10px"></div></details>
+<details class="card" style="margin-top:14px"><summary>Training Vault - 174 &nbsp;·&nbsp; Tap To Open</summary><p class="small" style="margin-top:12px">15 Stretch - 36 Core - 71 Main Lift - 52 Speed / Agility / Explode. Tap a pillar to filter.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn btn-o" onclick="filterVault('all')">All 174</button><button class="btn btn-g" onclick="filterVault('stretch')">Stretch (15)</button><button class="btn btn-g" onclick="filterVault('core')">Core (36)</button><button class="btn btn-g" onclick="filterVault('main')">Main (66)</button><button class="btn btn-g" onclick="filterVault('speed')">Speed (52)</button></div><div id="vaultList" style="display:grid;gap:10px"></div></details>
 </section>
 <section class="page" id="page-anatomy">
 <div class="divider"><i></i><span>ANATOMY</span><i></i></div>
@@ -332,7 +368,10 @@ const VAULT = {
     ["Heel Taps","On back. Tap heels side to side. Ribs down.","Bodyweight"],
     ["Planks","Straight line. Hips level. Breathe.","Bodyweight"],
     ["Plank Leg Drops","From plank. Drop one leg out + back. No sway.","Bodyweight"],
-    ["Candlesticks!","Roll back. Legs to sky. Control down.","Bodyweight"]
+    ["Candlesticks!","Roll back. Legs to sky. Control down.","Bodyweight"],
+    ["Pitching Rotation — Med Ball Side Toss","Rotate hips, throw to wall. 8 each side. Pitching rotation.","Med Ball"],
+    ["Pitching Rotation — Half-Kneeling Chop","Half-kneel. Chop across. Hips quiet. 8 each. Pitching rotation.","Band"],
+    ["Power — Med Ball Rotational Slam","Rotate + slam. Hips drive. 6 each side. Power.","Med Ball"]
   ],
   main: [
     ["Goblet Squat","Elbows in. Chest tall. 8 reps.","Backpack / DB"],
@@ -400,7 +439,12 @@ const VAULT = {
     ["Trap Bar Squats","Trap bar. Squat low. Drive up.","Trap Bar"],
     ["Trap Bar Gauntlet!","Trap bar circuit. Squat + hold + carry. No stop.","Trap Bar"],
     ["Iso Trap Bar Holds","Trap bar. Hold mid-squat. Brace hard.","Trap Bar"],
-    ["Calf Raises 3 Ways!","Calf: toes in / out / straight. 3 ways.","Bodyweight / Dumbbell"]
+    ["Calf Raises 3 Ways!","Calf: toes in / out / straight. 3 ways.","Bodyweight / Dumbbell"],
+    ["Pitching Rotation — Landmine Rotation","Landmine. Rotate from hips. 8 each. Pitching rotation.","Landmine"],
+    ["Pitching Arm Care — External Rotation","Band. Elbow at side. Rotate out. 12 each. Pitching.","Band"],
+    ["Acceleration — Sled Push / Backpack Push","Low push. Drive legs. 10 yards. Acceleration.","Backpack"],
+    ["Power — Jump Squat To Stick","Jump high. Land + stick. 5 reps. Power.","Explode"],
+    ["Power — Med Ball Slam To Jump","Slam + jump. Explode up. 6 reps. Power.","Med Ball"]
   ],
   speed: [
     ["10-Yard Sprint","Explode. Tall. Full effort. 4 reps.","Sprint"],
@@ -449,13 +493,57 @@ const VAULT = {
     ["Single Leg Hop Ups","One leg. Hop up. Land + stick.","Box / Step"],
     ["Hamstring Back Walks","Walk back. Hamstring pull. Tall.","Bodyweight"],
     ["Heel Walks","Heels only. Toes up. Walk tall.","Bodyweight"],
-    ["Calf Raise in Lunge","Lunge hold. Calf raise. Balance.","Bodyweight"]
+    ["Calf Raise in Lunge","Lunge hold. Calf raise. Balance.","Bodyweight"],
+    ["Pitching Rotation — Med Ball Shot Put Throw","Rotate + push ball. 6 each. Pitching rotation. Power.","Med Ball"],
+    ["Acceleration — 10-Yard Wall Drive","Wall lean. Drive knees fast. 10 sec. Acceleration.","Acceleration"],
+    ["Acceleration — Resisted Sprint (Band)","Band around waist. Sprint 10. 4 reps. Acceleration.","Band / Acceleration"],
+    ["Acceleration — Falling Start Sprint","Fall forward, catch + sprint 10. 4 reps. Acceleration.","Acceleration"],
+    ["Power — Broad Jump To Sprint","Broad jump + sprint 10. 4 reps. Power. Acceleration.","Explode / Speed"]
   ]
 };
 var vaultFilter = 'all';
 function vaultItems(){ var out=[]; if(vaultFilter==='all' || vaultFilter==='stretch'){ for(var i=0;i<VAULT.stretch.length;i++) out.push({p:'Dynamic Stretch', d:VAULT.stretch[i]}); } if(vaultFilter==='all' || vaultFilter==='core'){ for(var i=0;i<VAULT.core.length;i++) out.push({p:'Core', d:VAULT.core[i]}); } if(vaultFilter==='all' || vaultFilter==='main'){ for(var i=0;i<VAULT.main.length;i++) out.push({p:'Main Lift', d:VAULT.main[i]}); } if(vaultFilter==='all' || vaultFilter==='speed'){ for(var i=0;i<VAULT.speed.length;i++) out.push({p:'Speed / Agility', d:VAULT.speed[i]}); } return out; }
 function renderVault(){ var list = document.getElementById('vaultList'); if(!list) return; var items = vaultItems(); var h=''; for(var i=0;i<items.length;i++){ h += '<div class="vault-item"><b>' + items[i].d[0] + '</b><span style="font-size:11px;color:#FF4D00;margin-left:8px">' + items[i].p + '</span><p>' + items[i].d[1] + ' - ' + items[i].d[2] + '</p></div>'; } list.innerHTML = h; }
 function filterVault(f){ vaultFilter=f; renderVault(); }
+var meters = {effort:0, dialed:0, want:0, quit:0};
+function meterTap(id, d){ meters[id] = Math.max(0, Math.min(10, meters[id]+d)); renderMeters(); }
+function resetMeters(){ meters = {effort:0, dialed:0, want:0, quit:0}; renderMeters(); }
+function renderMeters(){
+  var cfg = {
+    effort:{bar:'effortBar',num:'effortNum',icon:'effortIcon',quit:false},
+    dialed:{bar:'dialedBar',num:'dialedNum',icon:'dialedIcon',quit:false},
+    want:{bar:'wantBar',num:'wantNum',icon:'wantIcon',quit:false},
+    quit:{bar:'quitBar',num:'quitNum',icon:'quitIcon',quit:true}
+  };
+  for(var k in cfg){
+    var v = meters[k], c = cfg[k];
+    var bar=document.getElementById(c.bar), num=document.getElementById(c.num), ic=document.getElementById(c.icon);
+    if(!bar) continue;
+    bar.style.width = (v*10)+'%';
+    if(c.quit){
+      if(v===0){ bar.style.background='#4CAF50'; if(ic) ic.textContent='✅'; }
+      else if(v<=3){ bar.style.background='#FFD600'; if(ic) ic.textContent='🟡'; }
+      else if(v<=6){ bar.style.background='#FF8A00'; if(ic) ic.textContent='🟠'; }
+      else { bar.style.background='#FF2D00'; if(ic) ic.textContent='🔥'; }
+    } else {
+      if(v===0){ bar.style.background='#7EC8FF'; if(ic) ic.textContent='❄️'; }
+      else if(v<=2){ bar.style.background='#7EC8FF'; if(ic) ic.textContent='❄️'; }
+      else if(v<=5){ bar.style.background='#4CAF50'; if(ic) ic.textContent='🟢'; }
+      else if(v<=8){ bar.style.background='#FFD600'; if(ic) ic.textContent='🟡'; }
+      else { bar.style.background='#FF2D00'; if(ic) ic.textContent='🔥'; }
+    }
+    if(num) num.textContent = v;
+  }
+  var s=document.getElementById('meterSummaryTop');
+  if(s){
+    if(meters.effort>=9 && meters.dialed>=9 && meters.want>=9 && meters.quit<=2){ s.innerHTML='<span class="meter-sweet">SWEET — YOU HIT GRIT</span>'; }
+    else if(meters.quit>=7){ s.textContent='Quit is 🔥 — Bring it down. One rep at a time.'; }
+    else if(meters.effort>=9 || meters.dialed>=9 || meters.want>=9){ s.textContent='🔥 Hot! Keep the other 2 going.'; }
+    else { s.textContent='Heat top 3 to 9+ • Keep Quit ≤2'; }
+  }
+}
+window.meterTap = meterTap; window.resetMeters = resetMeters; window.renderMeters = renderMeters;
+renderMeters();
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 var genMode='today', genFocus='Pitching-Specific', genWeak=['Glutes'], genWeeks=3, genIntensity='Level 2 - Building (Medium)';
 function setGenMode(m){ genMode=m; document.getElementById('modeToday').classList.toggle('on', m==='today'); document.getElementById('modeProg').classList.toggle('on', m==='program'); document.getElementById('progOpts').style.display = m==='program' ? 'block' : 'none'; var b=document.getElementById('genBtn'); if(b) b.textContent = m==='today' ? 'Generate Workout For Today' : 'Generate Program ' + genWeeks + ' Weeks'; }
@@ -464,13 +552,13 @@ function setFocus(v, btn){ genFocus=v; var row=document.getElementById('focusRow
 function setIntensity(v, btn){ genIntensity=v; var row=document.getElementById('intensityRow'); if(row){ var bs=row.querySelectorAll('.chip-btn'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i]===btn); } }
 function toggleWeak(v, btn){ if(v==='Balanced'){ genWeak=['Balanced']; } else { genWeak = genWeak.filter(function(x){ return x!=='Balanced' && x!==v; }); if(btn && !btn.classList.contains('on')) genWeak.push(v); if(!genWeak.length) genWeak=['Balanced']; } var row=document.getElementById('weakRow'); if(row){ var bs=row.querySelectorAll('.chip-btn'); for(var i=0;i<bs.length;i++){ var t=bs[i].textContent.trim(); bs[i].classList.toggle('on', genWeak.indexOf(t)!==-1 || (t==='Balanced / None' && genWeak.indexOf('Balanced')!==-1)); } } }
 var KEYWORDS = {
-  'Rotational Work': ['rotat','med ball','twist','cable','chop','throw','swing','torso','turn'],
+  'Rotational Work': ['rotat','med ball','twist','cable','chop','throw','swing','torso','turn','pitch','power'],
   'Leg Drive': ['squat','lunge','deadlift','leg','hip','glute','jump','drive','thrust','step','drive'],
   'Injury Prevention': ['band','balance','single leg','ankle','shoulder','stability','dead bug','bird dog','wall'],
   'Upper Body Strength': ['push','press','pull','row','shoulder','bench','chin','curl','plank'],
   'Lower Body Strength': ['squat','lunge','deadlift','leg','hip','hamstring','calf','glute'],
-  'Speed / First Step': ['sprint','dash','agility','ladder','cone','first step','acceler','shuttle','jump','5-10-5'],
-  'Pitching-Specific': ['pitch','throw','mound','arm care','leg drive','hip','shoulder','stride','stomp','trap bar','press','face pull','lat pull','calf','ankle','balance'],
+  'Speed / First Step': ['sprint','dash','agility','ladder','cone','first step','acceler','shuttle','jump','5-10-5','power','resisted','wall drive','falling','broad jump'],
+  'Pitching-Specific': ['pitch','throw','mound','arm care','leg drive','hip','shoulder','stride','stomp','trap bar','press','face pull','lat pull','calf','ankle','balance','rotat','med ball','acceleration','power'],
   'Hitting-Specific': ['hit','bat','swing','rotat','torso','grip','curl','fly','lat pull','med ball','twist','chop'],
   'Glutes': ['glute','hip thrust','bridge','squat','lunge','hip'],
   'Ankles': ['ankle','calf','balance','single leg','hop','ladder'],
@@ -546,6 +634,16 @@ function generateWorkout(){
 }
 renderVault();
 renderTimer();
+
+// Backup tap handler for mini meters - delegated so + / - always click
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('[data-meter]') : null;
+  if(b){
+    var id = b.getAttribute('data-meter');
+    var d = parseInt(b.getAttribute('data-d')||'0', 10);
+    if(id && window.meterTap){ e.preventDefault(); e.stopPropagation(); window.meterTap(id, d); }
+  }
+});
 </script>
 </body>
 </html>
